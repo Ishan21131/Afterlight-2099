@@ -29,6 +29,7 @@ uniform int u_plCount;
 uniform sampler2D u_envMap;
 uniform sampler2D u_envIrr;
 uniform float u_envIntensity;
+uniform float u_envSharp;     // 1 = mirror-like sky reflections, 0 = soft only (indoors)
 uniform sampler2D u_shadowMap;
 uniform vec4 u_shadowInfo;   // texel size, enabled, bias, 0
 uniform vec4 u_fog;          // rgb (linear), density
@@ -163,7 +164,7 @@ void main() {
         R = normalize(mix(R, N, roughness * roughness));
         vec3 sharp = srgbToLinear(texture2D(u_envMap, equirectUv(R), roughness * 7.0).rgb);
         vec3 blurry = srgbToLinear(texture2D(u_envIrr, equirectUv(R)).rgb);
-        vec3 radiance = mix(sharp, blurry, smoothstep(0.35, 0.95, roughness)) * u_envIntensity;
+        vec3 radiance = mix(blurry, mix(sharp, blurry, smoothstep(0.35, 0.95, roughness)), u_envSharp) * u_envIntensity;
         vec2 fab = DFGApprox(dotNV, roughness);
         vec3 FssEss = f0 * fab.x + fab.y;
         float Ess = fab.x + fab.y;

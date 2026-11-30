@@ -125,7 +125,7 @@ i:fonts/rajdhani-17.png:fonts/rajdhani-17-d499ec0aca14abc30e759616590e78b6.png:2
 t:fonts/rajdhani-bold-17.fnt:fonts/rajdhani-bold-17-e08a8a4995c1173b8d485ff181c99755.fnt:20724:application/unknown:1
 i:bunker_brushed_titanium_panels.jpg:bunker_brushed_titanium_panels-6b97078561491ef92088c0dc70454596.jpg:186293:image/jpeg:1
 d:shaders:shaders:0:application/unknown:1
-b:shaders/lit.frag:shaders/lit-e08efbf7606123d8b8e79b3643450250.frag:7717:application/unknown:1
+b:shaders/lit.frag:shaders/lit-d9fb3d58c1be1eb335f613a0734c27a9.frag:7832:application/unknown:1
 b:shaders/sky.vert:shaders/sky-1f49ecb0d696619ca7ef6f95d1ee3645.vert:318:application/unknown:1
 b:shaders/points.frag:shaders/points-88073b23ea6750dd2a9622687ee661f9.frag:1021:application/unknown:1
 b:shaders/points.vert:shaders/points-e57629dbdb1f94b56f59584f7264cb8c.vert:346:application/unknown:1
