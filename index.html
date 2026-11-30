@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Afterlight 2099</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+    #embed-html { width: 100%; height: 100%; }
+    canvas { display: block; outline: none; }
+  </style>
+</head>
+<body>
+  <div id="embed-html"></div>
+  <script src="html/html.nocache.js"></script>
+  <script>
+    // keep arrow keys / space from scrolling the page while playing
+    window.addEventListener('keydown', function (e) {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault();
+    }, { passive: false });
+    window.addEventListener('click', function () { var c = document.querySelector('canvas'); if (c) c.focus(); });
+  </script>
+</body>
+</html>
