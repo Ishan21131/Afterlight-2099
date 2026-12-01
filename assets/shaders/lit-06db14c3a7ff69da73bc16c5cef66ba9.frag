@@ -1,7 +1,6 @@
 // Afterlight 2099 - by Ishan Patel and Saketh Vemula
-// Fragment shader: a compact version of three.js MeshStandardMaterial lighting
-// (GGX specular, hemisphere light, sun with shadows, nearest point lights,
-// environment lighting from the sky), then ACES tone mapping, sRGB output and FogExp2.
+// Graphics and framework generated with Rosebud
+
 #ifdef GL_ES
 precision highp float;
 #endif
@@ -13,27 +12,27 @@ varying vec2 v_uv;
 varying float v_fogDepth;
 varying vec4 v_shadowCoord;
 
-uniform vec4 u_color;        // linear rgb, opacity
-uniform vec3 u_emissive;     // linear, already * intensity
-uniform vec4 u_pbr;          // roughness, metalness, hasMap, basic
-uniform vec4 u_flags;        // hasMetalRoughMap, receiveShadow, doubleSided, 0
+uniform vec4 u_color;
+uniform vec3 u_emissive;
+uniform vec4 u_pbr;
+uniform vec4 u_flags;
 uniform sampler2D u_map;
 uniform sampler2D u_mrMap;
 uniform vec3 u_cameraPos;
-uniform vec3 u_hemiSky;      // * intensity
+uniform vec3 u_hemiSky;
 uniform vec3 u_hemiGround;
-uniform vec3 u_sunDir;       // towards the sun
-uniform vec3 u_sunColor;     // * intensity
-uniform vec4 u_plPos[MAX_LIGHTS];   // xyz, cutoff distance
-uniform vec3 u_plColor[MAX_LIGHTS]; // * intensity
+uniform vec3 u_sunDir;
+uniform vec3 u_sunColor;
+uniform vec4 u_plPos[MAX_LIGHTS];
+uniform vec3 u_plColor[MAX_LIGHTS];
 uniform int u_plCount;
 uniform sampler2D u_envMap;
 uniform sampler2D u_envIrr;
 uniform float u_envIntensity;
-uniform float u_envSharp;     // 1 = mirror-like sky reflections, 0 = soft only (indoors)
+uniform float u_envSharp;
 uniform sampler2D u_shadowMap;
-uniform vec4 u_shadowInfo;   // texel size, enabled, bias, 0
-uniform vec4 u_fog;          // rgb (linear), density
+uniform vec4 u_shadowInfo;
+uniform vec4 u_fog;
 uniform float u_exposure;
 
 vec3 srgbToLinear(vec3 c) {
@@ -123,7 +122,7 @@ void main() {
     }
     vec3 outColor;
     if (u_pbr.w > 0.5) {
-        outColor = base.rgb; // unlit
+        outColor = base.rgb;
     } else {
         vec3 N = normalize(v_normal);
         if (u_flags.z > 0.5 && !gl_FrontFacing) N = -N;
@@ -139,9 +138,9 @@ void main() {
         vec3 diffuse = base.rgb * (1.0 - metalness);
         vec3 f0 = mix(vec3(0.04), base.rgb, metalness);
         vec3 color = vec3(0.0);
-        // sun
+
         color += directLight(u_sunDir, u_sunColor * sunShadow(), N, V, diffuse, f0, roughness);
-        // point lights
+
         for (int i = 0; i < MAX_LIGHTS; i++) {
             if (i >= u_plCount) break;
             vec3 toL = u_plPos[i].xyz - v_worldPos;
@@ -155,10 +154,10 @@ void main() {
             }
             if (att > 0.0) color += directLight(toL / max(dist, 1e-4), u_plColor[i] * att, N, V, diffuse, f0, roughness);
         }
-        // hemisphere light (indirect diffuse)
+
         float hemiW = 0.5 * N.y + 0.5;
         color += mix(u_hemiGround, u_hemiSky, hemiW) * diffuse / PI;
-        // environment (sky) lighting
+
         float dotNV = clamp(dot(N, V), 0.0, 1.0);
         vec3 irr = srgbToLinear(texture2D(u_envIrr, equirectUv(N)).rgb) * u_envIntensity;
         vec3 R = reflect(-V, N);

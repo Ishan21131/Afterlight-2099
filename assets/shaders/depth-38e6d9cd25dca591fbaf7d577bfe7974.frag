@@ -1,4 +1,5 @@
 // Afterlight 2099 - by Ishan Patel and Saketh Vemula
+// Graphics and framework generated with Rosebud
 #ifdef GL_ES
 precision highp float;
 #endif

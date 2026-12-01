@@ -1,5 +1,6 @@
 // Afterlight 2099 - by Ishan Patel and Saketh Vemula
-// Vertex shader for lit (MeshStandardMaterial-style) and unlit meshes.
+// Graphics and framework generated with Rosebud
+
 attribute vec3 a_position;
 attribute vec3 a_normal;
 attribute vec2 a_texCoord0;
@@ -14,8 +15,8 @@ uniform mat4 u_viewProj;
 uniform mat4 u_view;
 uniform mat4 u_shadowMatrix;
 uniform vec4 u_uvRepeat;
-uniform vec4 u_wave;  // time, gait, legs, wings
-uniform vec4 u_wave2; // tail, wingSpeed, enabled, 0
+uniform vec4 u_wave;
+uniform vec4 u_wave2;
 varying vec3 v_worldPos;
 varying vec3 v_normal;
 varying vec2 v_uv;
@@ -23,7 +24,6 @@ varying float v_fogDepth;
 varying vec4 v_shadowCoord;
 
 vec3 creatureWave(vec3 p) {
-    // Same procedural leg/wing/tail motion as the Rosebud creature shader.
     vec3 t = p;
     float stridePhase = u_wave.x * u_wave.y + p.z * 5.0 + sign(p.x) * 3.14159;
     float legMask = 1.0 - smoothstep(-0.06, 0.3, p.y);

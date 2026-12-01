@@ -1,15 +1,12 @@
 // Afterlight 2099 - by Ishan Patel and Saketh Vemula
+// Graphics and framework generated with Rosebud
 #ifdef GL_ES
 precision highp float;
 #endif
-#define PI 3.141592653589793
-varying vec3 v_dir;
-uniform sampler2D u_sky;
-uniform float u_intensity;
+uniform vec4 u_color;
+uniform vec4 u_fog;
 uniform float u_exposure;
-vec3 srgbToLinear(vec3 c) {
-    return mix(c * 0.0773993808, pow(c * 0.9478672986 + vec3(0.0521327014), vec3(2.4)), step(vec3(0.04045), c));
-}
+varying float v_fogDepth;
 vec3 linearToSrgb(vec3 c) {
     return mix(c * 12.92, pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), step(vec3(0.0031308), c));
 }
@@ -26,9 +23,7 @@ vec3 aces(vec3 color) {
     return clamp(color, 0.0, 1.0);
 }
 void main() {
-    vec3 d = normalize(v_dir);
-    float u = atan(d.z, d.x) * (0.5 / PI) + 0.5;
-    float v = asin(clamp(d.y, -1.0, 1.0)) / PI + 0.5;
-    vec3 c = srgbToLinear(texture2D(u_sky, vec2(u, 1.0 - v), -0.5).rgb) * u_intensity;
-    gl_FragColor = vec4(linearToSrgb(aces(c)), 1.0);
+    vec3 c = linearToSrgb(aces(u_color.rgb));
+    float fogFactor = 1.0 - exp(-u_fog.w * u_fog.w * v_fogDepth * v_fogDepth);
+    gl_FragColor = vec4(mix(c, u_fog.rgb, fogFactor), u_color.a);
 }
