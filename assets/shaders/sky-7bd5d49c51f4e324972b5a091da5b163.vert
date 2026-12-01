@@ -1,3 +1,4 @@
+// Afterlight 2099 - by Ishan Patel and Saketh Vemula
 attribute vec3 a_position;
 uniform mat4 u_invViewProj;
 varying vec3 v_dir;

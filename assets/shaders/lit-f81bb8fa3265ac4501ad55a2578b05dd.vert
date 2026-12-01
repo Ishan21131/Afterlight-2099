@@ -1,3 +1,4 @@
+// Afterlight 2099 - by Ishan Patel and Saketh Vemula
 // Vertex shader for lit (MeshStandardMaterial-style) and unlit meshes.
 attribute vec3 a_position;
 attribute vec3 a_normal;

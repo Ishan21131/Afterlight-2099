@@ -1,3 +1,4 @@
+// Afterlight 2099 - by Ishan Patel and Saketh Vemula
 #ifdef GL_ES
 precision highp float;
 #endif

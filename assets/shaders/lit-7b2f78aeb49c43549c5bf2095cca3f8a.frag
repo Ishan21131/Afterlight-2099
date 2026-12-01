@@ -1,3 +1,4 @@
+// Afterlight 2099 - by Ishan Patel and Saketh Vemula
 // Fragment shader: a compact version of three.js MeshStandardMaterial lighting
 // (GGX specular, hemisphere light, sun with shadows, nearest point lights,
 // environment lighting from the sky), then ACES tone mapping, sRGB output and FogExp2.
